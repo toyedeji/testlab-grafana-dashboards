@@ -1,0 +1,152 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  - rules/*.yml
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+            - alertmanager:9093
+
+scrape_configs:
+  # Prometheus itself (runs in CT 103 on sentinel)
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+        labels:
+          instance: 'ct103'
+          site: 'testlab'
+          node: 'ct103'
+
+  # Node Exporter - CT 103 container itself (on sentinel)
+  - job_name: 'node-exporter'
+    static_configs:
+      - targets: ['node-exporter:9100']
+        labels:
+          instance: 'ct103'
+          site: 'testlab'
+          node: 'ct103'
+
+  # Proxmox node sentinel (<LAN_IP_REDACTED>)
+  - job_name: 'proxmox-sentinel'
+    static_configs:
+      - targets: ['<LAN_IP_REDACTED>:9100']
+        labels:
+          instance: 'sentinel'
+          site: 'testlab'
+          node: 'sentinel'
+
+  # Proxmox node meridian (<LAN_IP_REDACTED>)
+  - job_name: 'proxmox-meridian'
+    static_configs:
+      - targets: ['<LAN_IP_REDACTED>:9100']
+        labels:
+          instance: 'meridian'
+          site: 'testlab'
+          node: 'meridian'
+
+  # atlas / <PVE_NODE3_HOSTNAME> (<LAN_IP_REDACTED>) node_exporter - LAN-bound, added 2026-09-01
+  - job_name: 'atlas'
+    static_configs:
+      - targets: ['<LAN_IP_REDACTED>:9100']
+        labels:
+          instance: 'atlas'
+          site: 'testlab'
+          node: 'atlas'
+
+  # Oracle Cloud VM (<CLOUD_VM_HOSTNAME>) node_exporter over Tailscale, added 2026-09-01
+  - job_name: 'oracle-cloud'
+    static_configs:
+      - targets: ['<TAILNET_IP_REDACTED>:9100']
+        labels:
+          instance: 'oracle-cloud'
+          site: 'cloud'
+          node: 'oracle-cloud'
+
+  # cAdvisor (runs in CT 103 on sentinel)
+  - job_name: 'cadvisor'
+    static_configs:
+      - targets: ['<LAN_IP_REDACTED>:8084']
+        labels:
+          instance: 'ct103'
+          site: 'testlab'
+          node: 'ct103'
+
+# Proxmox VE Exporter - monitors all VMs, containers, and nodes
+  - job_name: 'proxmox-ve'
+    static_configs:
+      - targets: ['<LAN_IP_REDACTED>']
+        labels:
+          site: 'testlab'
+          node: 'sentinel'
+      - targets: ['<LAN_IP_REDACTED>']
+        labels:
+          site: 'testlab'
+          node: 'meridian'
+      - targets: ['<LAN_IP_REDACTED>']
+        labels:
+          site: 'testlab'
+          node: 'atlas'
+    metrics_path: /pve
+    params:
+      module: [default]
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      # instance is surfaced in dashboard dropdowns; show the node name,
+      # never the LAN address.
+      - source_labels: [node]
+        target_label: instance
+      - target_label: __address__
+        replacement: proxmox-exporter:9221
+    # Make `node` mean "the node this object actually lives on", not "the node
+    # that answered the scrape". The PVE API returns CLUSTER-WIDE data, so all
+    # three targets return the same inventory; the static target label above is
+    # only correct for `up`. Rules run in order; a non-matching rule is a no-op.
+    metric_relabel_configs:
+      # 1. Guest series (lxc/qemu) inherit the scrape-source node, which is a
+      #    lie: lxc/103 lives on sentinel but is reported by all three targets.
+      #    The payload carries no owning node for guest NUMERIC series, so clear
+      #    it rather than assert something false. The pve_guest:* recording
+      #    rules in rules/pve-labels.yml supply the true node by joining on id.
+      - source_labels: [id]
+        regex: '(lxc|qemu)/.*'
+        target_label: node
+        replacement: ''
+      # 2. The exporter's own `node` label (pve_guest_info, pve_storage_info,
+      #    pve_onboot_status) collides with the static one and lands as
+      #    `exported_node`. Promote it back over `node` - this restores the true
+      #    node on the guest series that genuinely carry one.
+      - source_labels: [exported_node]
+        regex: '(.+)'
+        target_label: node
+        replacement: '${1}'
+      # 3. Node-level series carry id="node/<NAME>" - take the name from the id.
+      - source_labels: [id]
+        regex: 'node/(.+)'
+        target_label: node
+        replacement: '${1}'
+      # 4. Storage series carry id="storage/<NODE>/<STORE>".
+      - source_labels: [id]
+        regex: 'storage/([^/]+)/.+'
+        target_label: node
+        replacement: '${1}'
+      # 5. Normalise PVE hostnames to the short names the rest of the stack uses.
+      - source_labels: [node]
+        regex: '<PVE_NODE1_HOSTNAME>'
+        target_label: node
+        replacement: 'sentinel'
+      - source_labels: [node]
+        regex: '<PVE_NODE2_HOSTNAME>'
+        target_label: node
+        replacement: 'meridian'
+      - source_labels: [node]
+        regex: '<PVE_NODE3_HOSTNAME>'
+        target_label: node
+        replacement: 'atlas'
+      # 6. exported_node has served its purpose.
+      - regex: 'exported_node'
+        action: labeldrop

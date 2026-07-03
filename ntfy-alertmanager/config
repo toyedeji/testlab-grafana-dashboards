@@ -1,0 +1,26 @@
+http-address :8080
+log-level info
+alert-mode multi
+
+ntfy {
+    server https://ntfy.sh
+    topic <YOUR_NTFY_TOPIC>
+    markdown true
+}
+
+labels {
+    severity "critical" {
+        priority 4
+        tags "rotating_light"
+    }
+    severity "warning" {
+        priority 3
+        tags "warning"
+    }
+}
+
+resolved {
+    update-notification true
+    tags "white_check_mark"
+    priority 2
+}

@@ -1,0 +1,4 @@
+default:
+  user: prometheus@pve
+  password: <YOUR_PVE_EXPORTER_PASSWORD>
+  verify_ssl: false

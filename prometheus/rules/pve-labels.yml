@@ -1,0 +1,80 @@
+# Recording rules: give pve_* series a truthful, de-duplicated `node` label.
+#
+# Two problems these solve, neither of which scrape-time relabeling can:
+#   1. The PVE API returns CLUSTER-WIDE data, so all three proxmox-ve targets
+#      return the same inventory. Every object appears 3x, once per scrape
+#      source. Any sum() over raw pve_* triple-counts.
+#   2. Guest numeric series (pve_cpu_usage_ratio{id="lxc/103"} etc.) carry only
+#      `id` - the owning node exists only on pve_guest_info, a different series.
+#      Relabeling works per-series and cannot join across series; this can.
+#
+# `max by (id)` on the left collapses the 3x duplication and drops the
+# scrape-source labels; group_left copies the true node across on `id`.
+groups:
+  - name: pve_node_labels
+    interval: 30s
+    rules:
+      # ---- Guest-level (lxc/qemu): join the owning node from pve_guest_info ----
+      - record: pve_guest:up
+        expr: |
+          max by (id) (pve_up{id=~"(lxc|qemu)/.*"})
+            * on (id) group_left(node, name, type)
+          max by (id, node, name, type) (pve_guest_info)
+
+      - record: pve_guest:cpu_usage_ratio
+        expr: |
+          max by (id) (pve_cpu_usage_ratio{id=~"(lxc|qemu)/.*"})
+            * on (id) group_left(node, name, type)
+          max by (id, node, name, type) (pve_guest_info)
+
+      - record: pve_guest:memory_usage_bytes
+        expr: |
+          max by (id) (pve_memory_usage_bytes{id=~"(lxc|qemu)/.*"})
+            * on (id) group_left(node, name, type)
+          max by (id, node, name, type) (pve_guest_info)
+
+      - record: pve_guest:memory_size_bytes
+        expr: |
+          max by (id) (pve_memory_size_bytes{id=~"(lxc|qemu)/.*"})
+            * on (id) group_left(node, name, type)
+          max by (id, node, name, type) (pve_guest_info)
+
+      - record: pve_guest:disk_usage_bytes
+        expr: |
+          max by (id) (pve_disk_usage_bytes{id=~"(lxc|qemu)/.*"})
+            * on (id) group_left(node, name, type)
+          max by (id, node, name, type) (pve_guest_info)
+
+      - record: pve_guest:disk_size_bytes
+        expr: |
+          max by (id) (pve_disk_size_bytes{id=~"(lxc|qemu)/.*"})
+            * on (id) group_left(node, name, type)
+          max by (id, node, name, type) (pve_guest_info)
+
+      - record: pve_guest:uptime_seconds
+        expr: |
+          max by (id) (pve_uptime_seconds{id=~"(lxc|qemu)/.*"})
+            * on (id) group_left(node, name, type)
+          max by (id, node, name, type) (pve_guest_info)
+
+      # ---- Node-level: node is already correct from relabeling; de-duplicate ----
+      - record: pve_node:up
+        expr: max by (node, id) (pve_up{id=~"node/.*"})
+
+      - record: pve_node:cpu_usage_ratio
+        expr: max by (node, id) (pve_cpu_usage_ratio{id=~"node/.*"})
+
+      - record: pve_node:memory_usage_bytes
+        expr: max by (node, id) (pve_memory_usage_bytes{id=~"node/.*"})
+
+      - record: pve_node:memory_size_bytes
+        expr: max by (node, id) (pve_memory_size_bytes{id=~"node/.*"})
+
+      - record: pve_node:disk_usage_bytes
+        expr: max by (node, id) (pve_disk_usage_bytes{id=~"node/.*"})
+
+      - record: pve_node:disk_size_bytes
+        expr: max by (node, id) (pve_disk_size_bytes{id=~"node/.*"})
+
+      - record: pve_node:uptime_seconds
+        expr: max by (node, id) (pve_uptime_seconds{id=~"node/.*"})
