@@ -92,3 +92,7 @@ Edit `ntfy-alertmanager/config` with your ntfy topic and
 
 [`volition-sales-demo/`](volition-sales-demo/) is a separate, self-contained Grafana demo for the Volition *Data Insights & Dashboards* service: fictional sales data for a coffee company, loaded into PostgreSQL and shown on an interactive dashboard with filters, re-slicing pickers and drill-downs. See its README for the one-command install.
 
+## Volition Windows kit
+
+[`volition-windows-kit/`](volition-windows-kit/) installs Grafana on a client's Windows machine and turns a local Excel/CSV spreadsheet into an interactive dashboard, with the data staying on that machine. See its README.
+
