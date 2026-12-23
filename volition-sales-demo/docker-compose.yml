@@ -1,0 +1,24 @@
+# Harbor & Pine sample database for the Volition Grafana demo (fictional data).
+services:
+  harbor-pine-db:
+    image: postgres:16-alpine
+    container_name: harbor-pine-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: harborpine
+      POSTGRES_USER: demo_admin
+      POSTGRES_PASSWORD: ${DEMO_ADMIN_PASSWORD:?run install.sh first}
+      DEMO_READER_PASSWORD: ${DEMO_READER_PASSWORD:?run install.sh first}
+    ports:
+      - "${DEMO_DB_PORT:-5433}:5432"
+    volumes:
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+      - harbor-pine-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U demo_admin -d harborpine"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  harbor-pine-data:

@@ -1,0 +1,1691 @@
+{
+  "uid": "volition-data-demo",
+  "title": "Harbor & Pine Coffee Co. \u00b7 Sales Insights (Sample Data)",
+  "description": "Volition Technology Consulting demo dashboard. Fictional company, sample data.",
+  "tags": [
+    "volition",
+    "demo",
+    "sample-data"
+  ],
+  "timezone": "America/New_York",
+  "editable": true,
+  "graphTooltip": 1,
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "",
+  "time": {
+    "from": "2026-01-01T05:00:00.000Z",
+    "to": "2026-12-23T04:59:59.000Z"
+  },
+  "timepicker": {},
+  "fiscalYearStartMonth": 0,
+  "templating": {
+    "list": [
+      {
+        "name": "group_by",
+        "label": "Break down by",
+        "type": "custom",
+        "query": "Location,Channel,Category,Product,Customer type,Marketing source",
+        "current": {
+          "selected": true,
+          "text": "Location",
+          "value": "Location"
+        },
+        "options": [
+          {
+            "text": "Location",
+            "value": "Location",
+            "selected": true
+          },
+          {
+            "text": "Channel",
+            "value": "Channel",
+            "selected": false
+          },
+          {
+            "text": "Category",
+            "value": "Category",
+            "selected": false
+          },
+          {
+            "text": "Product",
+            "value": "Product",
+            "selected": false
+          },
+          {
+            "text": "Customer type",
+            "value": "Customer type",
+            "selected": false
+          },
+          {
+            "text": "Marketing source",
+            "value": "Marketing source",
+            "selected": false
+          }
+        ],
+        "multi": false,
+        "includeAll": false,
+        "hide": 0
+      },
+      {
+        "name": "measure",
+        "label": "Measure",
+        "type": "custom",
+        "query": "Revenue,Orders,Units sold,Gross profit",
+        "current": {
+          "selected": true,
+          "text": "Revenue",
+          "value": "Revenue"
+        },
+        "options": [
+          {
+            "text": "Revenue",
+            "value": "Revenue",
+            "selected": true
+          },
+          {
+            "text": "Orders",
+            "value": "Orders",
+            "selected": false
+          },
+          {
+            "text": "Units sold",
+            "value": "Units sold",
+            "selected": false
+          },
+          {
+            "text": "Gross profit",
+            "value": "Gross profit",
+            "selected": false
+          }
+        ],
+        "multi": false,
+        "includeAll": false,
+        "hide": 0
+      },
+      {
+        "name": "location",
+        "label": "Location",
+        "type": "query",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "harbor-pine-demo"
+        },
+        "query": "SELECT DISTINCT location FROM sales ORDER BY 1",
+        "definition": "SELECT DISTINCT location FROM sales ORDER BY 1",
+        "refresh": 1,
+        "multi": true,
+        "includeAll": true,
+        "current": {
+          "selected": true,
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        },
+        "sort": 0,
+        "options": [],
+        "hide": 0
+      },
+      {
+        "name": "channel",
+        "label": "Channel",
+        "type": "query",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "harbor-pine-demo"
+        },
+        "query": "SELECT DISTINCT channel FROM sales ORDER BY 1",
+        "definition": "SELECT DISTINCT channel FROM sales ORDER BY 1",
+        "refresh": 1,
+        "multi": true,
+        "includeAll": true,
+        "current": {
+          "selected": true,
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        },
+        "sort": 0,
+        "options": [],
+        "hide": 0
+      },
+      {
+        "name": "category",
+        "label": "Category",
+        "type": "query",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "harbor-pine-demo"
+        },
+        "query": "SELECT DISTINCT category FROM sales ORDER BY 1",
+        "definition": "SELECT DISTINCT category FROM sales ORDER BY 1",
+        "refresh": 1,
+        "multi": true,
+        "includeAll": true,
+        "current": {
+          "selected": true,
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        },
+        "sort": 0,
+        "options": [],
+        "hide": 0
+      },
+      {
+        "name": "customer_type",
+        "label": "Customer type",
+        "type": "query",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "harbor-pine-demo"
+        },
+        "query": "SELECT DISTINCT customer_type FROM sales ORDER BY 1",
+        "definition": "SELECT DISTINCT customer_type FROM sales ORDER BY 1",
+        "refresh": 1,
+        "multi": true,
+        "includeAll": true,
+        "current": {
+          "selected": true,
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        },
+        "sort": 0,
+        "options": [],
+        "hide": 0
+      },
+      {
+        "name": "source",
+        "label": "Marketing source",
+        "type": "query",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "harbor-pine-demo"
+        },
+        "query": "SELECT DISTINCT source FROM sales ORDER BY 1",
+        "definition": "SELECT DISTINCT source FROM sales ORDER BY 1",
+        "refresh": 1,
+        "multi": true,
+        "includeAll": true,
+        "current": {
+          "selected": true,
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        },
+        "sort": 0,
+        "options": [],
+        "hide": 0
+      }
+    ]
+  },
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "links": [
+    {
+      "title": "Volition Technology Consulting",
+      "type": "link",
+      "url": "https://volitiontech.com/#dashboards",
+      "targetBlank": true,
+      "icon": "external link"
+    }
+  ],
+  "panels": [
+    {
+      "type": "text",
+      "title": "",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 4
+      },
+      "datasource": null,
+      "options": {
+        "mode": "markdown",
+        "content": "### Harbor & Pine Coffee Co. \u00b7 Sales Insights\n**Sample data from a fictional company**, built by Volition Technology Consulting to show what your own data can look like. Use the filters at the top to focus on any location, channel, category, customer type or marketing source. Change **Break down by** and **Measure** to slice the main charts a different way, and click a location or product in the tables to drill in. Times are Eastern."
+      },
+      "id": 1
+    },
+    {
+      "type": "stat",
+      "title": "Revenue",
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 4,
+        "h": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "harbor-pine-demo"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "WITH cur AS (SELECT sum(revenue) AS v FROM sales WHERE $__timeFilter(ts) AND location IN (${location:sqlstring}) AND channel IN (${channel:sqlstring}) AND category IN (${category:sqlstring}) AND customer_type IN (${customer_type:sqlstring}) AND source IN (${source:sqlstring})), prev AS (SELECT sum(revenue) AS v FROM sales WHERE ts >= $__timeFrom()::timestamptz - ($__timeTo()::timestamptz - $__timeFrom()::timestamptz) AND ts < $__timeFrom()::timestamptz AND location IN (${location:sqlstring}) AND channel IN (${channel:sqlstring}) AND category IN (${category:sqlstring}) AND customer_type IN (${customer_type:sqlstring}) AND source IN (${source:sqlstring})) SELECT cur.v AS \"Revenue\", (cur.v::numeric / NULLIF(prev.v, 0)::numeric - 1) * 100 AS \"vs previous period\" FROM cur, prev"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyUSD",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#e6f1ff"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "vs previous period"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "#ff7a90",
+                      "value": null
+                    },
+                    {
+                      "color": "#3ee0b4",
+                      "value": 0
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "orientation": "vertical",
+        "textMode": "value_and_name",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "wideLayout": true
+      },
+      "id": 2,
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "harbor-pine-demo"
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Orders",
+      "gridPos": {
+        "x": 4,
+        "y": 4,
+        "w": 4,
+        "h": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "harbor-pine-demo"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "WITH cur AS (SELECT count(DISTINCT order_id) AS v FROM sales WHERE $__timeFilter(ts) AND location IN (${location:sqlstring}) AND channel IN (${channel:sqlstring}) AND category IN (${category:sqlstring}) AND customer_type IN (${customer_type:sqlstring}) AND source IN (${source:sqlstring})), prev AS (SELECT count(DISTINCT order_id) AS v FROM sales WHERE ts >= $__timeFrom()::timestamptz - ($__timeTo()::timestamptz - $__timeFrom()::timestamptz) AND ts < $__timeFrom()::timestamptz AND location IN (${location:sqlstring}) AND channel IN (${channel:sqlstring}) AND category IN (${category:sqlstring}) AND customer_type IN (${customer_type:sqlstring}) AND source IN (${source:sqlstring})) SELECT cur.v AS \"Orders\", (cur.v::numeric / NULLIF(prev.v, 0)::numeric - 1) * 100 AS \"vs previous period\" FROM cur, prev"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#e6f1ff"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "vs previous period"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "#ff7a90",
+                      "value": null
+                    },
+                    {
+                      "color": "#3ee0b4",
+                      "value": 0
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "orientation": "vertical",
+        "textMode": "value_and_name",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "wideLayout": true
+      },
+      "id": 3,
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "harbor-pine-demo"
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Avg order value",
+      "gridPos": {
+        "x": 8,
+        "y": 4,
+        "w": 4,
+        "h": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "harbor-pine-demo"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "WITH cur AS (SELECT sum(revenue) / NULLIF(count(DISTINCT order_id), 0) AS v FROM sales WHERE $__timeFilter(ts) AND location IN (${location:sqlstring}) AND channel IN (${channel:sqlstring}) AND category IN (${category:sqlstring}) AND customer_type IN (${customer_type:sqlstring}) AND source IN (${source:sqlstring})), prev AS (SELECT sum(revenue) / NULLIF(count(DISTINCT order_id), 0) AS v FROM sales WHERE ts >= $__timeFrom()::timestamptz - ($__timeTo()::timestamptz - $__timeFrom()::timestamptz) AND ts < $__timeFrom()::timestamptz AND location IN (${location:sqlstring}) AND channel IN (${channel:sqlstring}) AND category IN (${category:sqlstring}) AND customer_type IN (${customer_type:sqlstring}) AND source IN (${source:sqlstring})) SELECT cur.v AS \"Avg order value\", (cur.v::numeric / NULLIF(prev.v, 0)::numeric - 1) * 100 AS \"vs previous period\" FROM cur, prev"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyUSD",
+          "decimals": 2,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#e6f1ff"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "vs previous period"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "#ff7a90",
+                      "value": null
+                    },
+                    {
+                      "color": "#3ee0b4",
+                      "value": 0
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "orientation": "vertical",
+        "textMode": "value_and_name",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "wideLayout": true
+      },
+      "id": 4,
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "harbor-pine-demo"
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Gross margin",
+      "gridPos": {
+        "x": 12,
+        "y": 4,
+        "w": 4,
+        "h": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "harbor-pine-demo"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "WITH cur AS (SELECT sum(revenue - cost) / NULLIF(sum(revenue), 0) * 100 AS v FROM sales WHERE $__timeFilter(ts) AND location IN (${location:sqlstring}) AND channel IN (${channel:sqlstring}) AND category IN (${category:sqlstring}) AND customer_type IN (${customer_type:sqlstring}) AND source IN (${source:sqlstring})), prev AS (SELECT sum(revenue - cost) / NULLIF(sum(revenue), 0) * 100 AS v FROM sales WHERE ts >= $__timeFrom()::timestamptz - ($__timeTo()::timestamptz - $__timeFrom()::timestamptz) AND ts < $__timeFrom()::timestamptz AND location IN (${location:sqlstring}) AND channel IN (${channel:sqlstring}) AND category IN (${category:sqlstring}) AND customer_type IN (${customer_type:sqlstring}) AND source IN (${source:sqlstring})) SELECT cur.v AS \"Gross margin\", (cur.v::numeric / NULLIF(prev.v, 0)::numeric - 1) * 100 AS \"vs previous period\" FROM cur, prev"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 1,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#e6f1ff"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "vs previous period"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "#ff7a90",
+                      "value": null
+                    },
+                    {
+                      "color": "#3ee0b4",
+                      "value": 0
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "orientation": "vertical",
+        "textMode": "value_and_name",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "wideLayout": true
+      },
+      "id": 5,
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "harbor-pine-demo"
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Loyalty & returning share",
+      "gridPos": {
+        "x": 16,
+        "y": 4,
+        "w": 4,
+        "h": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "harbor-pine-demo"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "WITH cur AS (SELECT count(DISTINCT order_id) FILTER (WHERE customer_type <> 'New')::numeric / NULLIF(count(DISTINCT order_id), 0) * 100 AS v FROM sales WHERE $__timeFilter(ts) AND location IN (${location:sqlstring}) AND channel IN (${channel:sqlstring}) AND category IN (${category:sqlstring}) AND customer_type IN (${customer_type:sqlstring}) AND source IN (${source:sqlstring})), prev AS (SELECT count(DISTINCT order_id) FILTER (WHERE customer_type <> 'New')::numeric / NULLIF(count(DISTINCT order_id), 0) * 100 AS v FROM sales WHERE ts >= $__timeFrom()::timestamptz - ($__timeTo()::timestamptz - $__timeFrom()::timestamptz) AND ts < $__timeFrom()::timestamptz AND location IN (${location:sqlstring}) AND channel IN (${channel:sqlstring}) AND category IN (${category:sqlstring}) AND customer_type IN (${customer_type:sqlstring}) AND source IN (${source:sqlstring})) SELECT cur.v AS \"Loyalty & returning share\", (cur.v::numeric / NULLIF(prev.v, 0)::numeric - 1) * 100 AS \"vs previous period\" FROM cur, prev"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 1,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#e6f1ff"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "vs previous period"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "#ff7a90",
+                      "value": null
+                    },
+                    {
+                      "color": "#3ee0b4",
+                      "value": 0
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "orientation": "vertical",
+        "textMode": "value_and_name",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "wideLayout": true
+      },
+      "id": 6,
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "harbor-pine-demo"
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Units sold",
+      "gridPos": {
+        "x": 20,
+        "y": 4,
+        "w": 4,
+        "h": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "harbor-pine-demo"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "WITH cur AS (SELECT sum(quantity) AS v FROM sales WHERE $__timeFilter(ts) AND location IN (${location:sqlstring}) AND channel IN (${channel:sqlstring}) AND category IN (${category:sqlstring}) AND customer_type IN (${customer_type:sqlstring}) AND source IN (${source:sqlstring})), prev AS (SELECT sum(quantity) AS v FROM sales WHERE ts >= $__timeFrom()::timestamptz - ($__timeTo()::timestamptz - $__timeFrom()::timestamptz) AND ts < $__timeFrom()::timestamptz AND location IN (${location:sqlstring}) AND channel IN (${channel:sqlstring}) AND category IN (${category:sqlstring}) AND customer_type IN (${customer_type:sqlstring}) AND source IN (${source:sqlstring})) SELECT cur.v AS \"Units sold\", (cur.v::numeric / NULLIF(prev.v, 0)::numeric - 1) * 100 AS \"vs previous period\" FROM cur, prev"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#e6f1ff"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "vs previous period"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "#ff7a90",
+                      "value": null
+                    },
+                    {
+                      "color": "#3ee0b4",
+                      "value": 0
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "orientation": "vertical",
+        "textMode": "value_and_name",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "wideLayout": true
+      },
+      "id": 7,
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "harbor-pine-demo"
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "${measure} over time, broken down by ${group_by}",
+      "gridPos": {
+        "x": 0,
+        "y": 9,
+        "w": 16,
+        "h": 10
+      },
+      "interval": "1d",
+      "maxDataPoints": 120,
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "harbor-pine-demo"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT $__timeGroupAlias(ts, $__interval), CASE ${group_by:sqlstring} WHEN 'Channel' THEN channel WHEN 'Category' THEN category WHEN 'Product' THEN product WHEN 'Customer type' THEN customer_type WHEN 'Marketing source' THEN source ELSE location END AS metric, CASE ${measure:sqlstring} WHEN 'Orders' THEN count(DISTINCT order_id)::numeric WHEN 'Units sold' THEN sum(quantity)::numeric WHEN 'Gross profit' THEN sum(revenue - cost) ELSE sum(revenue) END AS value FROM sales WHERE $__timeFilter(ts) AND location IN (${location:sqlstring}) AND channel IN (${channel:sqlstring}) AND category IN (${category:sqlstring}) AND customer_type IN (${customer_type:sqlstring}) AND source IN (${source:sqlstring}) GROUP BY 1, 2 ORDER BY 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 14,
+            "gradientMode": "opacity",
+            "lineInterpolation": "smooth",
+            "showPoints": "never",
+            "spanNulls": true,
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "axisSoftMin": 0
+          },
+          "unit": "short",
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "calcs": [
+            "sum"
+          ],
+          "sortBy": "Total",
+          "sortDesc": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "id": 8,
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "harbor-pine-demo"
+      }
+    },
+    {
+      "type": "piechart",
+      "title": "Share of ${measure} by ${group_by}",
+      "gridPos": {
+        "x": 16,
+        "y": 9,
+        "w": 8,
+        "h": 10
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "harbor-pine-demo"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT CASE ${group_by:sqlstring} WHEN 'Channel' THEN channel WHEN 'Category' THEN category WHEN 'Product' THEN product WHEN 'Customer type' THEN customer_type WHEN 'Marketing source' THEN source ELSE location END AS \"${group_by}\", CASE ${measure:sqlstring} WHEN 'Orders' THEN count(DISTINCT order_id)::numeric WHEN 'Units sold' THEN sum(quantity)::numeric WHEN 'Gross profit' THEN sum(revenue - cost) ELSE sum(revenue) END AS value FROM sales WHERE $__timeFilter(ts) AND location IN (${location:sqlstring}) AND channel IN (${channel:sqlstring}) AND category IN (${category:sqlstring}) AND customer_type IN (${customer_type:sqlstring}) AND source IN (${source:sqlstring}) GROUP BY 1 ORDER BY 2 DESC"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "unit": "short",
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "pieType": "donut",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": true
+        },
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "values": [
+            "percent"
+          ]
+        },
+        "displayLabels": [
+          "percent"
+        ],
+        "tooltip": {
+          "mode": "single"
+        }
+      },
+      "id": 9,
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "harbor-pine-demo"
+      }
+    },
+    {
+      "type": "bargauge",
+      "title": "${measure} by category",
+      "gridPos": {
+        "x": 0,
+        "y": 19,
+        "w": 8,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "harbor-pine-demo"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT category, CASE ${measure:sqlstring} WHEN 'Orders' THEN count(DISTINCT order_id)::numeric WHEN 'Units sold' THEN sum(quantity)::numeric WHEN 'Gross profit' THEN sum(revenue - cost) ELSE sum(revenue) END AS value FROM sales WHERE $__timeFilter(ts) AND location IN (${location:sqlstring}) AND channel IN (${channel:sqlstring}) AND category IN (${category:sqlstring}) AND customer_type IN (${customer_type:sqlstring}) AND source IN (${source:sqlstring}) GROUP BY 1 ORDER BY 2 DESC"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "continuous-BlYlRd"
+          },
+          "unit": "short",
+          "decimals": 0,
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "horizontal",
+        "displayMode": "gradient",
+        "showUnfilled": true,
+        "valueMode": "color",
+        "namePlacement": "top",
+        "sizing": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": true
+        }
+      },
+      "id": 10,
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "harbor-pine-demo"
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Channel mix over time (% of ${measure})",
+      "gridPos": {
+        "x": 8,
+        "y": 19,
+        "w": 8,
+        "h": 9
+      },
+      "interval": "1w",
+      "maxDataPoints": 60,
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "harbor-pine-demo"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT $__timeGroupAlias(ts, $__interval), channel AS metric, CASE ${measure:sqlstring} WHEN 'Orders' THEN count(DISTINCT order_id)::numeric WHEN 'Units sold' THEN sum(quantity)::numeric WHEN 'Gross profit' THEN sum(revenue - cost) ELSE sum(revenue) END AS value FROM sales WHERE $__timeFilter(ts) AND location IN (${location:sqlstring}) AND channel IN (${channel:sqlstring}) AND category IN (${category:sqlstring}) AND customer_type IN (${customer_type:sqlstring}) AND source IN (${source:sqlstring}) GROUP BY 1, 2 ORDER BY 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 1,
+            "fillOpacity": 70,
+            "gradientMode": "none",
+            "lineInterpolation": "smooth",
+            "showPoints": "never",
+            "stacking": {
+              "mode": "percent",
+              "group": "A"
+            }
+          },
+          "unit": "percentunit"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "id": 11,
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "harbor-pine-demo"
+      }
+    },
+    {
+      "type": "barchart",
+      "title": "Where new customers come from",
+      "gridPos": {
+        "x": 16,
+        "y": 19,
+        "w": 8,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "harbor-pine-demo"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT source AS \"Marketing source\", count(DISTINCT order_id) FILTER (WHERE customer_type = 'New') AS \"New-customer orders\" FROM sales WHERE $__timeFilter(ts) AND location IN (${location:sqlstring}) AND channel IN (${channel:sqlstring}) AND category IN (${category:sqlstring}) AND customer_type IN (${customer_type:sqlstring}) AND source IN (${source:sqlstring}) GROUP BY 1 ORDER BY 2 DESC"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#4cc9ff"
+          },
+          "custom": {
+            "fillOpacity": 85,
+            "gradientMode": "hue",
+            "lineWidth": 0
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "horizontal",
+        "xField": "Marketing source",
+        "showValue": "always",
+        "barWidth": 0.7,
+        "legend": {
+          "showLegend": false
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      },
+      "id": 12,
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "harbor-pine-demo"
+      }
+    },
+    {
+      "type": "table",
+      "title": "When customers buy: ${measure} by hour and day",
+      "gridPos": {
+        "x": 0,
+        "y": 28,
+        "w": 12,
+        "h": 12
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "harbor-pine-demo"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT to_char(make_time(extract(hour FROM ts)::int, 0, 0), 'FMHH12 AM') AS \"Hour\", CASE ${measure:sqlstring} WHEN 'Orders' THEN count(DISTINCT order_id) FILTER (WHERE extract(isodow FROM ts) = 1)::numeric WHEN 'Units sold' THEN sum(quantity) FILTER (WHERE extract(isodow FROM ts) = 1)::numeric WHEN 'Gross profit' THEN sum(revenue - cost) FILTER (WHERE extract(isodow FROM ts) = 1) ELSE sum(revenue) FILTER (WHERE extract(isodow FROM ts) = 1) END AS \"Mon\", CASE ${measure:sqlstring} WHEN 'Orders' THEN count(DISTINCT order_id) FILTER (WHERE extract(isodow FROM ts) = 2)::numeric WHEN 'Units sold' THEN sum(quantity) FILTER (WHERE extract(isodow FROM ts) = 2)::numeric WHEN 'Gross profit' THEN sum(revenue - cost) FILTER (WHERE extract(isodow FROM ts) = 2) ELSE sum(revenue) FILTER (WHERE extract(isodow FROM ts) = 2) END AS \"Tue\", CASE ${measure:sqlstring} WHEN 'Orders' THEN count(DISTINCT order_id) FILTER (WHERE extract(isodow FROM ts) = 3)::numeric WHEN 'Units sold' THEN sum(quantity) FILTER (WHERE extract(isodow FROM ts) = 3)::numeric WHEN 'Gross profit' THEN sum(revenue - cost) FILTER (WHERE extract(isodow FROM ts) = 3) ELSE sum(revenue) FILTER (WHERE extract(isodow FROM ts) = 3) END AS \"Wed\", CASE ${measure:sqlstring} WHEN 'Orders' THEN count(DISTINCT order_id) FILTER (WHERE extract(isodow FROM ts) = 4)::numeric WHEN 'Units sold' THEN sum(quantity) FILTER (WHERE extract(isodow FROM ts) = 4)::numeric WHEN 'Gross profit' THEN sum(revenue - cost) FILTER (WHERE extract(isodow FROM ts) = 4) ELSE sum(revenue) FILTER (WHERE extract(isodow FROM ts) = 4) END AS \"Thu\", CASE ${measure:sqlstring} WHEN 'Orders' THEN count(DISTINCT order_id) FILTER (WHERE extract(isodow FROM ts) = 5)::numeric WHEN 'Units sold' THEN sum(quantity) FILTER (WHERE extract(isodow FROM ts) = 5)::numeric WHEN 'Gross profit' THEN sum(revenue - cost) FILTER (WHERE extract(isodow FROM ts) = 5) ELSE sum(revenue) FILTER (WHERE extract(isodow FROM ts) = 5) END AS \"Fri\", CASE ${measure:sqlstring} WHEN 'Orders' THEN count(DISTINCT order_id) FILTER (WHERE extract(isodow FROM ts) = 6)::numeric WHEN 'Units sold' THEN sum(quantity) FILTER (WHERE extract(isodow FROM ts) = 6)::numeric WHEN 'Gross profit' THEN sum(revenue - cost) FILTER (WHERE extract(isodow FROM ts) = 6) ELSE sum(revenue) FILTER (WHERE extract(isodow FROM ts) = 6) END AS \"Sat\", CASE ${measure:sqlstring} WHEN 'Orders' THEN count(DISTINCT order_id) FILTER (WHERE extract(isodow FROM ts) = 7)::numeric WHEN 'Units sold' THEN sum(quantity) FILTER (WHERE extract(isodow FROM ts) = 7)::numeric WHEN 'Gross profit' THEN sum(revenue - cost) FILTER (WHERE extract(isodow FROM ts) = 7) ELSE sum(revenue) FILTER (WHERE extract(isodow FROM ts) = 7) END AS \"Sun\" FROM sales WHERE $__timeFilter(ts) AND location IN (${location:sqlstring}) AND channel IN (${channel:sqlstring}) AND category IN (${category:sqlstring}) AND customer_type IN (${customer_type:sqlstring}) AND source IN (${source:sqlstring}) GROUP BY extract(hour FROM ts) ORDER BY extract(hour FROM ts)"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "continuous-BlPu"
+          },
+          "unit": "short",
+          "decimals": 0,
+          "custom": {
+            "align": "center",
+            "cellOptions": {
+              "type": "color-background",
+              "mode": "gradient"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Hour"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "auto"
+                }
+              },
+              {
+                "id": "custom.width",
+                "value": 80
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      },
+      "id": 13,
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "harbor-pine-demo"
+      }
+    },
+    {
+      "type": "geomap",
+      "title": "${measure} by location",
+      "gridPos": {
+        "x": 12,
+        "y": 28,
+        "w": 12,
+        "h": 12
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "harbor-pine-demo"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT location, city, lat AS latitude, lon AS longitude, CASE ${measure:sqlstring} WHEN 'Orders' THEN count(DISTINCT order_id)::numeric WHEN 'Units sold' THEN sum(quantity)::numeric WHEN 'Gross profit' THEN sum(revenue - cost) ELSE sum(revenue) END AS value FROM sales WHERE $__timeFilter(ts) AND location IN (${location:sqlstring}) AND channel IN (${channel:sqlstring}) AND category IN (${category:sqlstring}) AND customer_type IN (${customer_type:sqlstring}) AND source IN (${source:sqlstring}) GROUP BY 1, 2, 3, 4"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "continuous-GrYlRd"
+          },
+          "unit": "short",
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "view": {
+          "id": "coords",
+          "lat": 39.22,
+          "lon": -76.66,
+          "zoom": 9.2
+        },
+        "controls": {
+          "showZoom": true,
+          "mouseWheelZoom": false,
+          "showAttribution": true
+        },
+        "basemap": {
+          "type": "carto",
+          "name": "Basemap",
+          "config": {
+            "theme": "dark",
+            "showLabels": true
+          }
+        },
+        "layers": [
+          {
+            "type": "markers",
+            "name": "Locations",
+            "tooltip": true,
+            "location": {
+              "mode": "coords",
+              "latitude": "latitude",
+              "longitude": "longitude"
+            },
+            "config": {
+              "showLegend": true,
+              "style": {
+                "size": {
+                  "field": "value",
+                  "min": 12,
+                  "max": 42,
+                  "fixed": 15
+                },
+                "color": {
+                  "field": "value",
+                  "fixed": "#3ee0b4"
+                },
+                "opacity": 0.75,
+                "symbol": {
+                  "fixed": "img/icons/marker/circle.svg",
+                  "mode": "fixed"
+                },
+                "text": {
+                  "field": "location",
+                  "mode": "field",
+                  "fixed": ""
+                },
+                "textConfig": {
+                  "fontSize": 12,
+                  "offsetY": -22,
+                  "textAlign": "center",
+                  "textBaseline": "middle"
+                }
+              }
+            }
+          }
+        ],
+        "tooltip": {
+          "mode": "details"
+        }
+      },
+      "id": 14,
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "harbor-pine-demo"
+      }
+    },
+    {
+      "type": "table",
+      "title": "Locations (click a name to filter the dashboard)",
+      "gridPos": {
+        "x": 0,
+        "y": 40,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "harbor-pine-demo"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "WITH cur AS (SELECT location, sum(revenue) AS revenue, count(DISTINCT order_id) AS orders, sum(revenue - cost) / NULLIF(sum(revenue), 0) * 100 AS margin FROM sales WHERE $__timeFilter(ts) AND location IN (${location:sqlstring}) AND channel IN (${channel:sqlstring}) AND category IN (${category:sqlstring}) AND customer_type IN (${customer_type:sqlstring}) AND source IN (${source:sqlstring}) GROUP BY 1), prev AS (SELECT location, sum(revenue) AS revenue FROM sales WHERE ts >= $__timeFrom()::timestamptz - ($__timeTo()::timestamptz - $__timeFrom()::timestamptz) AND ts < $__timeFrom()::timestamptz AND location IN (${location:sqlstring}) AND channel IN (${channel:sqlstring}) AND category IN (${category:sqlstring}) AND customer_type IN (${customer_type:sqlstring}) AND source IN (${source:sqlstring}) GROUP BY 1) SELECT cur.location AS \"Location\", cur.revenue AS \"Revenue\", cur.orders AS \"Orders\", cur.revenue / NULLIF(cur.orders, 0)::numeric AS \"Avg order\", cur.margin AS \"Margin\", (cur.revenue / NULLIF(prev.revenue, 0) - 1) * 100 AS \"Growth vs prev.\" FROM cur LEFT JOIN prev USING (location) ORDER BY 2 DESC"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Location"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Filter to ${__value.text}",
+                    "url": "/d/${__dashboard.uid}?var-location=${__value.raw}&${__url_time_range}&${channel:queryparam}&${category:queryparam}&${customer_type:queryparam}&${source:queryparam}&${group_by:queryparam}&${measure:queryparam}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Revenue"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "currencyUSD"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "gauge",
+                  "mode": "gradient",
+                  "valueDisplayMode": "text"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "continuous-GrYlRd"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Orders"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "short"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Avg order"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "currencyUSD"
+              },
+              {
+                "id": "decimals",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Margin"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Growth vs prev."
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "#ff7a90",
+                      "value": null
+                    },
+                    {
+                      "color": "#3ee0b4",
+                      "value": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "noValue",
+                "value": "new"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "md",
+        "footer": {
+          "show": false
+        }
+      },
+      "id": 15,
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "harbor-pine-demo"
+      }
+    },
+    {
+      "type": "table",
+      "title": "Top products (click a category to filter)",
+      "gridPos": {
+        "x": 12,
+        "y": 40,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "harbor-pine-demo"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT product AS \"Product\", category AS \"Category\", sum(quantity) AS \"Units\", sum(revenue) AS \"Revenue\", sum(revenue - cost) / NULLIF(sum(revenue), 0) * 100 AS \"Margin\" FROM sales WHERE $__timeFilter(ts) AND location IN (${location:sqlstring}) AND channel IN (${channel:sqlstring}) AND category IN (${category:sqlstring}) AND customer_type IN (${customer_type:sqlstring}) AND source IN (${source:sqlstring}) GROUP BY 1, 2 ORDER BY 4 DESC LIMIT 12"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Category"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Filter to ${__value.text}",
+                    "url": "/d/${__dashboard.uid}?var-category=${__value.raw}&${__url_time_range}&${location:queryparam}&${channel:queryparam}&${customer_type:queryparam}&${source:queryparam}&${group_by:queryparam}&${measure:queryparam}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Units"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "short"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Revenue"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "currencyUSD"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "gauge",
+                  "mode": "gradient",
+                  "valueDisplayMode": "text"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "continuous-BlPu"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Margin"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      },
+      "id": 16,
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "harbor-pine-demo"
+      }
+    },
+    {
+      "type": "row",
+      "title": "Raw data explorer",
+      "collapsed": true,
+      "id": 18,
+      "gridPos": {
+        "x": 0,
+        "y": 49,
+        "w": 24,
+        "h": 1
+      },
+      "panels": [
+        {
+          "type": "table",
+          "title": "Raw data: latest 200 line items matching your filters",
+          "gridPos": {
+            "x": 0,
+            "y": 50,
+            "w": 24,
+            "h": 12
+          },
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "harbor-pine-demo"
+          },
+          "id": 17,
+          "targets": [
+            {
+              "refId": "A",
+              "datasource": {
+                "type": "grafana-postgresql-datasource",
+                "uid": "harbor-pine-demo"
+              },
+              "editorMode": "code",
+              "format": "table",
+              "rawQuery": true,
+              "rawSql": "SELECT ts AS \"Time\", order_id AS \"Order\", location AS \"Location\", channel AS \"Channel\", customer_type AS \"Customer\", source AS \"Source\", product AS \"Product\", category AS \"Category\", quantity AS \"Qty\", revenue AS \"Revenue\" FROM sales WHERE $__timeFilter(ts) AND location IN (${location:sqlstring}) AND channel IN (${channel:sqlstring}) AND category IN (${category:sqlstring}) AND customer_type IN (${customer_type:sqlstring}) AND source IN (${source:sqlstring}) ORDER BY ts DESC LIMIT 200"
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "custom": {
+                "align": "auto",
+                "filterable": true
+              }
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Revenue"
+                },
+                "properties": [
+                  {
+                    "id": "unit",
+                    "value": "currencyUSD"
+                  }
+                ]
+              }
+            ]
+          },
+          "options": {
+            "showHeader": true,
+            "cellHeight": "sm"
+          }
+        }
+      ]
+    }
+  ]
+}

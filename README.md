@@ -87,3 +87,8 @@ Edit `ntfy-alertmanager/config` with your ntfy topic and
 - Proxmox API user for pve-exporter (see pve-exporter-config.yml)
 - Pi-hole instance (optional — remove service if not needed)
 - ntfy account or self-hosted ntfy (optional)
+
+## Volition sales demo
+
+[`volition-sales-demo/`](volition-sales-demo/) is a separate, self-contained Grafana demo for the Volition *Data Insights & Dashboards* service: fictional sales data for a coffee company, loaded into PostgreSQL and shown on an interactive dashboard with filters, re-slicing pickers and drill-downs. See its README for the one-command install.
+
