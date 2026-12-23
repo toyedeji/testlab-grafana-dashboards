@@ -302,7 +302,7 @@
       "fieldConfig": {
         "defaults": {
           "unit": "currencyUSD",
-          "decimals": 0,
+          "decimals": 2,
           "color": {
             "mode": "fixed",
             "fixedColor": "#e6f1ff"
@@ -357,9 +357,13 @@
           "fields": "",
           "values": false
         },
-        "orientation": "vertical",
+        "orientation": "horizontal",
         "textMode": "value_and_name",
         "colorMode": "value",
+        "text": {
+          "titleSize": 13,
+          "valueSize": 30
+        },
         "graphMode": "none",
         "justifyMode": "center",
         "wideLayout": true
@@ -395,7 +399,7 @@
       "fieldConfig": {
         "defaults": {
           "unit": "short",
-          "decimals": 0,
+          "decimals": 1,
           "color": {
             "mode": "fixed",
             "fixedColor": "#e6f1ff"
@@ -450,9 +454,13 @@
           "fields": "",
           "values": false
         },
-        "orientation": "vertical",
+        "orientation": "horizontal",
         "textMode": "value_and_name",
         "colorMode": "value",
+        "text": {
+          "titleSize": 13,
+          "valueSize": 30
+        },
         "graphMode": "none",
         "justifyMode": "center",
         "wideLayout": true
@@ -543,9 +551,13 @@
           "fields": "",
           "values": false
         },
-        "orientation": "vertical",
+        "orientation": "horizontal",
         "textMode": "value_and_name",
         "colorMode": "value",
+        "text": {
+          "titleSize": 13,
+          "valueSize": 30
+        },
         "graphMode": "none",
         "justifyMode": "center",
         "wideLayout": true
@@ -636,9 +648,13 @@
           "fields": "",
           "values": false
         },
-        "orientation": "vertical",
+        "orientation": "horizontal",
         "textMode": "value_and_name",
         "colorMode": "value",
+        "text": {
+          "titleSize": 13,
+          "valueSize": 30
+        },
         "graphMode": "none",
         "justifyMode": "center",
         "wideLayout": true
@@ -729,9 +745,13 @@
           "fields": "",
           "values": false
         },
-        "orientation": "vertical",
+        "orientation": "horizontal",
         "textMode": "value_and_name",
         "colorMode": "value",
+        "text": {
+          "titleSize": 13,
+          "valueSize": 30
+        },
         "graphMode": "none",
         "justifyMode": "center",
         "wideLayout": true
@@ -767,7 +787,7 @@
       "fieldConfig": {
         "defaults": {
           "unit": "short",
-          "decimals": 0,
+          "decimals": 1,
           "color": {
             "mode": "fixed",
             "fixedColor": "#e6f1ff"
@@ -822,9 +842,13 @@
           "fields": "",
           "values": false
         },
-        "orientation": "vertical",
+        "orientation": "horizontal",
         "textMode": "value_and_name",
         "colorMode": "value",
+        "text": {
+          "titleSize": 13,
+          "valueSize": 30
+        },
         "graphMode": "none",
         "justifyMode": "center",
         "wideLayout": true
@@ -844,8 +868,8 @@
         "w": 16,
         "h": 10
       },
-      "interval": "1d",
-      "maxDataPoints": 120,
+      "interval": "1w",
+      "maxDataPoints": 60,
       "targets": [
         {
           "refId": "A",
@@ -862,7 +886,7 @@
       "fieldConfig": {
         "defaults": {
           "color": {
-            "mode": "palette-classic"
+            "mode": "palette-classic-by-name"
           },
           "custom": {
             "drawStyle": "line",
@@ -878,8 +902,7 @@
             },
             "axisSoftMin": 0
           },
-          "unit": "short",
-          "decimals": 0
+          "unit": "short"
         },
         "overrides": []
       },
@@ -929,7 +952,7 @@
       "fieldConfig": {
         "defaults": {
           "color": {
-            "mode": "palette-classic"
+            "mode": "palette-classic-by-name"
           },
           "unit": "short",
           "decimals": 0
@@ -949,12 +972,11 @@
           "displayMode": "table",
           "placement": "bottom",
           "values": [
+            "value",
             "percent"
           ]
         },
-        "displayLabels": [
-          "percent"
-        ],
+        "displayLabels": [],
         "tooltip": {
           "mode": "single"
         }
@@ -1046,7 +1068,7 @@
       "fieldConfig": {
         "defaults": {
           "color": {
-            "mode": "palette-classic"
+            "mode": "palette-classic-by-name"
           },
           "custom": {
             "drawStyle": "line",

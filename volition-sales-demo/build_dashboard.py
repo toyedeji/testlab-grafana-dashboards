@@ -67,39 +67,40 @@ def kpi(title, expr, unit, x, decimals=0):
                                            {"id": "thresholds", "value": {"mode": "absolute", "steps": [
                                                {"color": "#ff7a90", "value": None}, {"color": "#3ee0b4", "value": 0}]}}]}]},
          "options": {"reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": False},
-                     "orientation": "vertical", "textMode": "value_and_name", "colorMode": "value",
+                     "orientation": "horizontal", "textMode": "value_and_name", "colorMode": "value",
+                     "text": {"titleSize": 13, "valueSize": 30},
                      "graphMode": "none", "justifyMode": "center", "wideLayout": True}})
 
-kpi("Revenue", "sum(revenue)", "currencyUSD", 0)
-kpi("Orders", "count(DISTINCT order_id)", "short", 4)
+kpi("Revenue", "sum(revenue)", "currencyUSD", 0, 2)
+kpi("Orders", "count(DISTINCT order_id)", "short", 4, 1)
 kpi("Avg order value", "sum(revenue) / NULLIF(count(DISTINCT order_id), 0)", "currencyUSD", 8, 2)
 kpi("Gross margin", "sum(revenue - cost) / NULLIF(sum(revenue), 0) * 100", "percent", 12, 1)
 kpi("Loyalty & returning share",
     "count(DISTINCT order_id) FILTER (WHERE customer_type <> 'New')::numeric / NULLIF(count(DISTINCT order_id), 0) * 100",
     "percent", 16, 1)
-kpi("Units sold", "sum(quantity)", "short", 20)
+kpi("Units sold", "sum(quantity)", "short", 20, 1)
 
 # ── Main trend, re-sliced by the pickers ─────────────────────────────────────
 add({"type": "timeseries", "title": "${measure} over time, broken down by ${group_by}",
-     "gridPos": {"x": 0, "y": 9, "w": 16, "h": 10}, "interval": "1d", "maxDataPoints": 120,
+     "gridPos": {"x": 0, "y": 9, "w": 16, "h": 10}, "interval": "1w", "maxDataPoints": 60,
      "targets": [target(f"SELECT $__timeGroupAlias(ts, $__interval), {DIM} AS metric, {MEASURE} AS value "
                         f"FROM sales WHERE {WHERE} GROUP BY 1, 2 ORDER BY 1", "time_series")],
      "fieldConfig": {"defaults": {
-         "color": {"mode": "palette-classic"},
+         "color": {"mode": "palette-classic-by-name"},
          "custom": {"drawStyle": "line", "lineWidth": 2, "fillOpacity": 14, "gradientMode": "opacity",
                     "lineInterpolation": "smooth", "showPoints": "never", "spanNulls": True,
                     "stacking": {"mode": "none", "group": "A"}, "axisSoftMin": 0},
-         "unit": "short", "decimals": 0}, "overrides": []},
+         "unit": "short"}, "overrides": []},
      "options": {"legend": {"displayMode": "table", "placement": "right", "calcs": ["sum"], "sortBy": "Total", "sortDesc": True},
                  "tooltip": {"mode": "multi", "sort": "desc"}}})
 
 add({"type": "piechart", "title": "Share of ${measure} by ${group_by}",
      "gridPos": {"x": 16, "y": 9, "w": 8, "h": 10},
      "targets": [target(f"SELECT {DIM} AS \"${{group_by}}\", {MEASURE} AS value FROM sales WHERE {WHERE} GROUP BY 1 ORDER BY 2 DESC")],
-     "fieldConfig": {"defaults": {"color": {"mode": "palette-classic"}, "unit": "short", "decimals": 0}, "overrides": []},
+     "fieldConfig": {"defaults": {"color": {"mode": "palette-classic-by-name"}, "unit": "short", "decimals": 0}, "overrides": []},
      "options": {"pieType": "donut", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": True},
-                 "legend": {"displayMode": "table", "placement": "bottom", "values": ["percent"]},
-                 "displayLabels": ["percent"], "tooltip": {"mode": "single"}}})
+                 "legend": {"displayMode": "table", "placement": "bottom", "values": ["value", "percent"]},
+                 "displayLabels": [], "tooltip": {"mode": "single"}}})
 
 # ── Breakdowns ───────────────────────────────────────────────────────────────
 add({"type": "bargauge", "title": "${measure} by category",
@@ -114,7 +115,7 @@ add({"type": "timeseries", "title": "Channel mix over time (% of ${measure})",
      "gridPos": {"x": 8, "y": 19, "w": 8, "h": 9}, "interval": "1w", "maxDataPoints": 60,
      "targets": [target(f"SELECT $__timeGroupAlias(ts, $__interval), channel AS metric, {MEASURE} AS value "
                         f"FROM sales WHERE {WHERE} GROUP BY 1, 2 ORDER BY 1", "time_series")],
-     "fieldConfig": {"defaults": {"color": {"mode": "palette-classic"},
+     "fieldConfig": {"defaults": {"color": {"mode": "palette-classic-by-name"},
                                   "custom": {"drawStyle": "line", "lineWidth": 1, "fillOpacity": 70, "gradientMode": "none",
                                              "lineInterpolation": "smooth", "showPoints": "never",
                                              "stacking": {"mode": "percent", "group": "A"}},
