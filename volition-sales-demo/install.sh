@@ -29,7 +29,7 @@ command -v curl >/dev/null || die "curl is not installed."
 # ── 1. Passwords for the demo database (generated once, kept in .env) ───────
 if [ ! -f .env ]; then
   say "Creating random passwords for the demo database (.env)"
-  gen() { tr -dc 'A-Za-z0-9' </dev/urandom | head -c 24; }
+  gen() { LC_ALL=C tr -dc 'A-Za-z0-9' </dev/urandom 2>/dev/null | head -c 24; }
   umask 077
   printf 'DEMO_ADMIN_PASSWORD=%s\nDEMO_READER_PASSWORD=%s\nDEMO_DB_PORT=%s\n' "$(gen)" "$(gen)" "$DEMO_DB_PORT" > .env
 fi
@@ -38,14 +38,15 @@ set -a; . ./.env; set +a
 # ── 2. Start the database ────────────────────────────────────────────────────
 say "Starting the sample database (first start loads ~340,000 rows, about a minute)"
 docker compose up -d
-for i in $(seq 1 90); do
-  if docker compose exec -T harbor-pine-db psql -U demo_admin -d harborpine -Atc "SELECT count(*) FROM sales" >/dev/null 2>&1; then
+for i in $(seq 1 300); do
+  N=$(docker compose exec -T -e PGPASSWORD="$DEMO_ADMIN_PASSWORD" harbor-pine-db psql -h 127.0.0.1 -U demo_admin -d harborpine -Atc "SELECT count(*) FROM sales" 2>/dev/null | tr -dc '0-9')
+  if [ "${N:-0}" -gt 0 ]; then
     break
   fi
   sleep 2
-  [ "$i" = 90 ] && die "the database did not become ready. Check: docker compose logs harbor-pine-db"
+  [ "$i" = 300 ] && die "the database did not become ready. Check: docker compose logs harbor-pine-db"
 done
-ROWS=$(docker compose exec -T harbor-pine-db psql -U demo_admin -d harborpine -Atc "SELECT count(*) FROM sales")
+ROWS=$(docker compose exec -T -e PGPASSWORD="$DEMO_ADMIN_PASSWORD" harbor-pine-db psql -h 127.0.0.1 -U demo_admin -d harborpine -Atc "SELECT count(*) FROM sales")
 echo "    Loaded $ROWS sales rows."
 
 # ── 3. Grafana login ─────────────────────────────────────────────────────────
